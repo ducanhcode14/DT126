@@ -1,0 +1,979 @@
+{
+  "split_by_source": {
+    "CISA_KEV": {
+      "train": 890,
+      "val": 295,
+      "test": 294
+    },
+    "NVD_KEV": {
+      "train": 469,
+      "val": 157,
+      "test": 157
+    },
+    "VCDB": {
+      "train": 398,
+      "val": 133,
+      "test": 132
+    },
+    "NVD_GENERAL": {
+      "train": 294,
+      "val": 98,
+      "test": 100
+    }
+  },
+  "split_by_tax": {
+    "LATENT_VULNERABILITY": {
+      "train": 1653,
+      "val": 550,
+      "test": 551
+    },
+    "CRITICAL_INCIDENT": {
+      "train": 378,
+      "val": 125,
+      "test": 123
+    },
+    "PREDISPOSING_CONDITION": {
+      "train": 19,
+      "val": 3,
+      "test": 8
+    },
+    "NONCRITICAL_NEAR_MISS": {
+      "train": 1,
+      "val": 5,
+      "test": 1
+    }
+  },
+  "split_by_sev": {
+    "CRITICAL": {
+      "train": 617,
+      "val": 212,
+      "test": 218
+    },
+    "HIGH": {
+      "train": 1230,
+      "val": 402,
+      "test": 382
+    },
+    "MEDIUM": {
+      "train": 181,
+      "val": 63,
+      "test": 77
+    },
+    "LOW": {
+      "train": 23,
+      "val": 6,
+      "test": 6
+    }
+  },
+  "balance_stats": {
+    "taxonomy": {
+      "chi2": 14.0925,
+      "p_value": 0.0286,
+      "cramers_v": 0.0454
+    },
+    "source": {
+      "chi2": 0.0599,
+      "p_value": 1.0,
+      "cramers_v": 0.003
+    },
+    "severity": {
+      "chi2": 5.7974,
+      "p_value": 0.4463,
+      "cramers_v": 0.0291
+    },
+    "is_duplicate": {
+      "chi2": 0.0229,
+      "p_value": 0.9886,
+      "cramers_v": 0.0026
+    },
+    "desc_len_smd_train_val": 0.0518,
+    "desc_len_smd_train_test": 0.0404,
+    "cluster_overlap_tr_va": 0,
+    "cluster_overlap_tr_te": 0,
+    "cluster_overlap_va_te": 0
+  },
+  "field_avail": {
+    "has_title": 1.0,
+    "has_description": 1.0,
+    "has_date": 1.0,
+    "has_asset": 1.0,
+    "has_cve": 0.806,
+    "has_cvss": 0.3731,
+    "has_actor": 0.6242,
+    "has_source": 0.95,
+    "has_impact": 0.9137,
+    "has_source_ip": 0.0
+  },
+  "usability_by_source": {
+    "CISA_KEV": {
+      "n": 1479,
+      "baseline_rate": 0.0,
+      "variant_rate": 1.0,
+      "variant_complete": 1479
+    },
+    "NVD_KEV": {
+      "n": 783,
+      "baseline_rate": 0.0,
+      "variant_rate": 1.0,
+      "variant_complete": 783
+    },
+    "VCDB": {
+      "n": 663,
+      "baseline_rate": 0.0,
+      "variant_rate": 0.5732,
+      "variant_complete": 380
+    },
+    "NVD_GENERAL": {
+      "n": 492,
+      "baseline_rate": 0.0,
+      "variant_rate": 1.0,
+      "variant_complete": 492
+    }
+  },
+  "usability_by_tax": {
+    "LATENT_VULNERABILITY": {
+      "n": 2754,
+      "req_count": 3,
+      "variant_rate": 1.0,
+      "variant_complete": 2754
+    },
+    "CRITICAL_INCIDENT": {
+      "n": 626,
+      "req_count": 3,
+      "variant_rate": 0.5479,
+      "variant_complete": 343
+    },
+    "PREDISPOSING_CONDITION": {
+      "n": 30,
+      "req_count": 2,
+      "variant_rate": 1.0,
+      "variant_complete": 30
+    },
+    "NONCRITICAL_NEAR_MISS": {
+      "n": 7,
+      "req_count": 2,
+      "variant_rate": 1.0,
+      "variant_complete": 7
+    }
+  },
+  "sweep_results": {
+    "val_hybrid": [
+      {
+        "t": 0.36,
+        "f1": 0.1465,
+        "recall": 0.38,
+        "fmr": 0.4012,
+        "leak": 0.1362
+      },
+      {
+        "t": 0.42,
+        "f1": 0.1719,
+        "recall": 0.3467,
+        "fmr": 0.347,
+        "leak": 0.1435
+      },
+      {
+        "t": 0.48,
+        "f1": 0.2056,
+        "recall": 0.2933,
+        "fmr": 0.3148,
+        "leak": 0.1552
+      },
+      {
+        "t": 0.52,
+        "f1": 0.2247,
+        "recall": 0.2467,
+        "fmr": 0.2914,
+        "leak": 0.1654
+      },
+      {
+        "t": 0.56,
+        "f1": 0.2358,
+        "recall": 0.22,
+        "fmr": 0.2489,
+        "leak": 0.1713
+      },
+      {
+        "t": 0.6,
+        "f1": 0.2284,
+        "recall": 0.2,
+        "fmr": 0.2269,
+        "leak": 0.1757
+      },
+      {
+        "t": 0.64,
+        "f1": 0.2245,
+        "recall": 0.1733,
+        "fmr": 0.1991,
+        "leak": 0.1816
+      },
+      {
+        "t": 0.7,
+        "f1": 0.1931,
+        "recall": 0.1267,
+        "fmr": 0.1625,
+        "leak": 0.1918
+      }
+    ],
+    "test_hybrid": [
+      {
+        "t": 0.36,
+        "f1": 0.1407,
+        "recall": 0.532,
+        "fmr": 0.3607,
+        "leak": 0.1035,
+        "precision": 0.0833
+      },
+      {
+        "t": 0.42,
+        "f1": 0.1568,
+        "recall": 0.5143,
+        "fmr": 0.3158,
+        "leak": 0.1074,
+        "precision": 0.0961
+      },
+      {
+        "t": 0.48,
+        "f1": 0.1825,
+        "recall": 0.4768,
+        "fmr": 0.2753,
+        "leak": 0.1157,
+        "precision": 0.1183
+      },
+      {
+        "t": 0.52,
+        "f1": 0.1912,
+        "recall": 0.4349,
+        "fmr": 0.2606,
+        "leak": 0.1249,
+        "precision": 0.1271
+      },
+      {
+        "t": 0.56,
+        "f1": 0.1892,
+        "recall": 0.3952,
+        "fmr": 0.2386,
+        "leak": 0.1337,
+        "precision": 0.1313
+      },
+      {
+        "t": 0.6,
+        "f1": 0.2043,
+        "recall": 0.3576,
+        "fmr": 0.2128,
+        "leak": 0.142,
+        "precision": 0.151
+      },
+      {
+        "t": 0.64,
+        "f1": 0.1862,
+        "recall": 0.3179,
+        "fmr": 0.1923,
+        "leak": 0.1508,
+        "precision": 0.1456
+      },
+      {
+        "t": 0.7,
+        "f1": 0.1748,
+        "recall": 0.2561,
+        "fmr": 0.1615,
+        "leak": 0.1644,
+        "precision": 0.1504
+      }
+    ],
+    "test_tfidf": [
+      {
+        "t": 0.36,
+        "f1": 0.2083,
+        "recall": 0.5408,
+        "fmr": 0.3094,
+        "leak": 0.1015,
+        "precision": 0.1284
+      },
+      {
+        "t": 0.42,
+        "f1": 0.2594,
+        "recall": 0.4879,
+        "fmr": 0.2684,
+        "leak": 0.1132,
+        "precision": 0.1698
+      },
+      {
+        "t": 0.48,
+        "f1": 0.2667,
+        "recall": 0.4349,
+        "fmr": 0.2357,
+        "leak": 0.125,
+        "precision": 0.1862
+      },
+      {
+        "t": 0.52,
+        "f1": 0.2905,
+        "recall": 0.415,
+        "fmr": 0.2103,
+        "leak": 0.1293,
+        "precision": 0.2139
+      },
+      {
+        "t": 0.56,
+        "f1": 0.2947,
+        "recall": 0.3532,
+        "fmr": 0.1733,
+        "leak": 0.143,
+        "precision": 0.2367
+      },
+      {
+        "t": 0.6,
+        "f1": 0.3069,
+        "recall": 0.3113,
+        "fmr": 0.142,
+        "leak": 0.1523,
+        "precision": 0.2744
+      },
+      {
+        "t": 0.64,
+        "f1": 0.3168,
+        "recall": 0.2561,
+        "fmr": 0.1191,
+        "leak": 0.1645,
+        "precision": 0.3158
+      },
+      {
+        "t": 0.7,
+        "f1": 0.2712,
+        "recall": 0.181,
+        "fmr": 0.0859,
+        "leak": 0.1811,
+        "precision": 0.3313
+      }
+    ],
+    "test_jaccard": [
+      {
+        "t": 0.36,
+        "f1": 0.2019,
+        "recall": 0.4525,
+        "fmr": 0.2274,
+        "leak": 0.1211,
+        "precision": 0.1298
+      },
+      {
+        "t": 0.42,
+        "f1": 0.2247,
+        "recall": 0.351,
+        "fmr": 0.1723,
+        "leak": 0.1435,
+        "precision": 0.1622
+      },
+      {
+        "t": 0.48,
+        "f1": 0.2383,
+        "recall": 0.2649,
+        "fmr": 0.1284,
+        "leak": 0.1625,
+        "precision": 0.2016
+      },
+      {
+        "t": 0.52,
+        "f1": 0.2434,
+        "recall": 0.2252,
+        "fmr": 0.1108,
+        "leak": 0.1713,
+        "precision": 0.2302
+      },
+      {
+        "t": 0.56,
+        "f1": 0.1961,
+        "recall": 0.1766,
+        "fmr": 0.0912,
+        "leak": 0.182,
+        "precision": 0.214
+      },
+      {
+        "t": 0.6,
+        "f1": 0.1626,
+        "recall": 0.1435,
+        "fmr": 0.0766,
+        "leak": 0.1894,
+        "precision": 0.2059
+      },
+      {
+        "t": 0.64,
+        "f1": 0.1296,
+        "recall": 0.1015,
+        "fmr": 0.0556,
+        "leak": 0.1986,
+        "precision": 0.2156
+      },
+      {
+        "t": 0.7,
+        "f1": 0.1453,
+        "recall": 0.0684,
+        "fmr": 0.041,
+        "leak": 0.206,
+        "precision": 0.3362
+      }
+    ]
+  },
+  "ablation_results": [
+    {
+      "label": "Hybrid Đầy đủ (TF-IDF + CWE + Vendor - Year)",
+      "pairwise_f1": 0.1892,
+      "dup_recall": 0.3952,
+      "false_merge_rate": 0.2386,
+      "leakage_rate": 0.1337,
+      "pairwise_precision": 0.1313,
+      "pr_auc": 0.2518
+    },
+    {
+      "label": "Bỏ phạt lệch năm (Year Penalty = 0)",
+      "pairwise_f1": 0.264,
+      "dup_recall": 0.4901,
+      "false_merge_rate": 0.2684,
+      "leakage_rate": 0.1127,
+      "pairwise_precision": 0.1729,
+      "pr_auc": 0.2806
+    },
+    {
+      "label": "Bỏ cộng điểm Vendor/Product",
+      "pairwise_f1": 0.1972,
+      "dup_recall": 0.2826,
+      "false_merge_rate": 0.1762,
+      "leakage_rate": 0.1586,
+      "pairwise_precision": 0.1641,
+      "pr_auc": 0.2406
+    },
+    {
+      "label": "Bỏ cộng điểm CWE-ID",
+      "pairwise_f1": 0.1699,
+      "dup_recall": 0.3753,
+      "false_merge_rate": 0.2128,
+      "leakage_rate": 0.1381,
+      "pairwise_precision": 0.1225,
+      "pr_auc": 0.251
+    },
+    {
+      "label": "Chỉ TF-IDF + Phạt lệch năm",
+      "pairwise_f1": 0.1538,
+      "dup_recall": 0.2406,
+      "false_merge_rate": 0.1425,
+      "leakage_rate": 0.1679,
+      "pairwise_precision": 0.1405,
+      "pr_auc": 0.2439
+    },
+    {
+      "label": "Thuần TF-IDF (Bỏ toàn bộ Metadata)",
+      "pairwise_f1": 0.2947,
+      "dup_recall": 0.3532,
+      "false_merge_rate": 0.1733,
+      "leakage_rate": 0.143,
+      "pairwise_precision": 0.2367,
+      "pr_auc": 0.2842
+    }
+  ],
+  "triage_test_eval": {
+    "Baseline_Keyword": {
+      "accuracy": 0.8785,
+      "macro_f1": 0.4513,
+      "weighted_f1": 0.902,
+      "macro_pr_auc": 0.0,
+      "per_class": {
+        "LATENT_VULNERABILITY": {
+          "precision": 0.9982,
+          "recall": 0.9982,
+          "f1": 0.9982,
+          "support": 551
+        },
+        "CRITICAL_INCIDENT": {
+          "precision": 0.9565,
+          "recall": 0.3577,
+          "f1": 0.5207,
+          "support": 123
+        },
+        "PREDISPOSING_CONDITION": {
+          "precision": 0.1562,
+          "recall": 0.625,
+          "f1": 0.25,
+          "support": 8
+        },
+        "NONCRITICAL_NEAR_MISS": {
+          "precision": 0.0185,
+          "recall": 1.0,
+          "f1": 0.0364,
+          "support": 1
+        }
+      }
+    },
+    "Variant_LogReg": {
+      "accuracy": 0.9824,
+      "macro_f1": 0.5375,
+      "weighted_f1": 0.9791,
+      "macro_pr_auc": 0.574,
+      "per_class": {
+        "LATENT_VULNERABILITY": {
+          "precision": 0.9964,
+          "recall": 1.0,
+          "f1": 0.9982,
+          "support": 551
+        },
+        "CRITICAL_INCIDENT": {
+          "precision": 0.937,
+          "recall": 0.9675,
+          "f1": 0.952,
+          "support": 123
+        },
+        "PREDISPOSING_CONDITION": {
+          "precision": 0.5,
+          "recall": 0.125,
+          "f1": 0.2,
+          "support": 8
+        },
+        "NONCRITICAL_NEAR_MISS": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        }
+      }
+    },
+    "Variant_SGD_SVM": {
+      "accuracy": 0.981,
+      "macro_f1": 0.4866,
+      "weighted_f1": 0.976,
+      "macro_pr_auc": 0.5711,
+      "per_class": {
+        "LATENT_VULNERABILITY": {
+          "precision": 0.9964,
+          "recall": 1.0,
+          "f1": 0.9982,
+          "support": 551
+        },
+        "CRITICAL_INCIDENT": {
+          "precision": 0.9297,
+          "recall": 0.9675,
+          "f1": 0.9482,
+          "support": 123
+        },
+        "PREDISPOSING_CONDITION": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 8
+        },
+        "NONCRITICAL_NEAR_MISS": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        }
+      }
+    }
+  },
+  "triage_cm": {
+    "Baseline_Keyword": [
+      [
+        550,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        44,
+        27,
+        51
+      ],
+      [
+        0,
+        2,
+        5,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "Variant_LogReg": [
+      [
+        551,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        119,
+        1,
+        1
+      ],
+      [
+        0,
+        7,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ]
+    ],
+    "Variant_SGD_SVM": [
+      [
+        551,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        119,
+        0,
+        2
+      ],
+      [
+        0,
+        8,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ]
+    ]
+  },
+  "triage_top_features": {
+    "CRITICAL_INCIDENT": [
+      {
+        "term": "hacking",
+        "weight": 1.7646
+      },
+      {
+        "term": "malware",
+        "weight": 1.5917
+      },
+      {
+        "term": "medical",
+        "weight": 1.4845
+      },
+      {
+        "term": "on",
+        "weight": 1.4633
+      },
+      {
+        "term": "at",
+        "weight": 1.3311
+      },
+      {
+        "term": "stolen",
+        "weight": 1.2612
+      },
+      {
+        "term": "company",
+        "weight": 1.2579
+      },
+      {
+        "term": "incident",
+        "weight": 1.2078
+      }
+    ],
+    "LATENT_VULNERABILITY": [
+      {
+        "term": "vulnerability",
+        "weight": 3.0356
+      },
+      {
+        "term": "cwe",
+        "weight": 1.8522
+      },
+      {
+        "term": "cve",
+        "weight": 1.6783
+      },
+      {
+        "term": "remote",
+        "weight": 1.3022
+      },
+      {
+        "term": "allows",
+        "weight": 1.2909
+      },
+      {
+        "term": "code",
+        "weight": 1.1502
+      },
+      {
+        "term": "contains",
+        "weight": 1.0813
+      },
+      {
+        "term": "attacker",
+        "weight": 0.9715
+      }
+    ],
+    "NONCRITICAL_NEAR_MISS": [
+      {
+        "term": "hacked",
+        "weight": 3.0589
+      },
+      {
+        "term": "anonymous",
+        "weight": 2.8248
+      },
+      {
+        "term": "was hacked",
+        "weight": 2.7509
+      },
+      {
+        "term": "hacking",
+        "weight": 2.402
+      },
+      {
+        "term": "group",
+        "weight": 2.2701
+      },
+      {
+        "term": "disclosure of",
+        "weight": 1.8245
+      },
+      {
+        "term": "five",
+        "weight": 1.7906
+      },
+      {
+        "term": "compromise",
+        "weight": 1.7625
+      }
+    ],
+    "PREDISPOSING_CONDITION": [
+      {
+        "term": "received",
+        "weight": 2.7755
+      },
+      {
+        "term": "error",
+        "weight": 2.4703
+      },
+      {
+        "term": "partner",
+        "weight": 2.4117
+      },
+      {
+        "term": "veteran",
+        "weight": 2.135
+      },
+      {
+        "term": "personal",
+        "weight": 2.0348
+      },
+      {
+        "term": "misuse",
+        "weight": 1.9712
+      },
+      {
+        "term": "accessible",
+        "weight": 1.9276
+      },
+      {
+        "term": "patients",
+        "weight": 1.8264
+      }
+    ]
+  },
+  "stat_tests": [
+    {
+      "diff": 0.1233,
+      "ci_low": 0.0856,
+      "ci_high": 0.1643,
+      "p_raw": 0.0005,
+      "comparison": "Macro-F1: LogReg vs Keyword",
+      "p_holm": 0.0035
+    },
+    {
+      "diff": 0.1237,
+      "ci_low": 0.0811,
+      "ci_high": 0.1708,
+      "p_raw": 0.0005,
+      "comparison": "Macro-F1: SGD-SVM vs Keyword",
+      "p_holm": 0.0035
+    },
+    {
+      "diff": 0.0004,
+      "ci_low": -0.0165,
+      "ci_high": 0.0213,
+      "p_raw": 0.937,
+      "comparison": "Macro-F1: SGD-SVM vs LogReg",
+      "p_holm": 0.937
+    },
+    {
+      "diff": 0.093,
+      "ci_low": 0.0885,
+      "ci_high": 0.0972,
+      "p_raw": 0.0005,
+      "comparison": "Weighted-F1: LogReg vs Keyword",
+      "p_holm": 0.0035
+    },
+    {
+      "diff": 0.0933,
+      "ci_low": 0.0883,
+      "ci_high": 0.0978,
+      "p_raw": 0.0005,
+      "comparison": "Weighted-F1: SGD-SVM vs Keyword",
+      "p_holm": 0.0035
+    },
+    {
+      "diff": 0.1188,
+      "ci_low": 0.1143,
+      "ci_high": 0.1227,
+      "p_raw": 0.0005,
+      "comparison": "Accuracy: LogReg vs Keyword",
+      "p_holm": 0.0035
+    },
+    {
+      "diff": 0.1199,
+      "ci_low": 0.1149,
+      "ci_high": 0.1242,
+      "p_raw": 0.0005,
+      "comparison": "Accuracy: SGD-SVM vs Keyword",
+      "p_holm": 0.0035
+    }
+  ],
+  "pii_breakdown": {
+    "EMAIL": 200,
+    "IPV4_PRIVATE_OR_HOST": 223
+  },
+  "natural_pii": {
+    "IPV4_PRIVATE_OR_HOST": 23
+  },
+  "triage_cv_by_seed": {
+    "Baseline_Keyword": {
+      "42": {
+        "macro_f1": 0.4212,
+        "weighted_f1": 0.8892,
+        "accuracy": 0.8663,
+        "macro_pr_auc": 0.0,
+        "latency_ms": 0.0034
+      },
+      "123": {
+        "macro_f1": 0.4223,
+        "weighted_f1": 0.8894,
+        "accuracy": 0.8663,
+        "macro_pr_auc": 0.0,
+        "latency_ms": 0.0038
+      },
+      "999": {
+        "macro_f1": 0.424,
+        "weighted_f1": 0.8893,
+        "accuracy": 0.8663,
+        "macro_pr_auc": 0.0,
+        "latency_ms": 0.0036
+      }
+    },
+    "Variant_LogReg": {
+      "42": {
+        "macro_f1": 0.5723,
+        "weighted_f1": 0.9821,
+        "accuracy": 0.9848,
+        "macro_pr_auc": 0.6287,
+        "latency_ms": 0.5583
+      },
+      "123": {
+        "macro_f1": 0.5549,
+        "weighted_f1": 0.9824,
+        "accuracy": 0.9848,
+        "macro_pr_auc": 0.6063,
+        "latency_ms": 0.5444
+      },
+      "999": {
+        "macro_f1": 0.5102,
+        "weighted_f1": 0.9824,
+        "accuracy": 0.9857,
+        "macro_pr_auc": 0.602,
+        "latency_ms": 0.5885
+      }
+    },
+    "Variant_SGD_SVM": {
+      "42": {
+        "macro_f1": 0.5649,
+        "weighted_f1": 0.9821,
+        "accuracy": 0.9857,
+        "macro_pr_auc": 0.6246,
+        "latency_ms": 0.5385
+      },
+      "123": {
+        "macro_f1": 0.5706,
+        "weighted_f1": 0.9833,
+        "accuracy": 0.9865,
+        "macro_pr_auc": 0.6146,
+        "latency_ms": 0.542
+      },
+      "999": {
+        "macro_f1": 0.5031,
+        "weighted_f1": 0.9825,
+        "accuracy": 0.9862,
+        "macro_pr_auc": 0.5982,
+        "latency_ms": 0.563
+      }
+    }
+  },
+  "dedup_summary_full": {
+    "Ablation_TFIDF_Only": {
+      "pairwise_precision_mean": 0.2367,
+      "pairwise_recall_mean": 0.3907,
+      "pairwise_f1_mean": 0.2947,
+      "pairwise_f1_std": 0.0022,
+      "pair_pr_auc_mean": 0.2842,
+      "dup_recall_mean": 0.3532,
+      "leakage_mean": 0.143,
+      "fmr_mean": 0.1733,
+      "latency_ms_mean": 2.371,
+      "missed_mean": 97.7,
+      "false_merges_mean": 118.3
+    },
+    "Baseline_Exact_Hash": {
+      "pairwise_precision_mean": 0.0,
+      "pairwise_recall_mean": 0.0,
+      "pairwise_f1_mean": 0.0,
+      "pairwise_f1_std": 0.0,
+      "pair_pr_auc_mean": 0.2211,
+      "dup_recall_mean": 0.0,
+      "leakage_mean": 0.2211,
+      "fmr_mean": 0.0,
+      "latency_ms_mean": 0.1458,
+      "missed_mean": 151.0,
+      "false_merges_mean": 0.0
+    },
+    "Baseline_Jaccard": {
+      "pairwise_precision_mean": 0.1872,
+      "pairwise_recall_mean": 0.3091,
+      "pairwise_f1_mean": 0.2332,
+      "pairwise_f1_std": 0.0038,
+      "pair_pr_auc_mean": 0.2998,
+      "dup_recall_mean": 0.3024,
+      "leakage_mean": 0.1542,
+      "fmr_mean": 0.143,
+      "latency_ms_mean": 1.9442,
+      "missed_mean": 105.3,
+      "false_merges_mean": 97.7
+    },
+    "Variant_Hybrid_TFIDF_Meta": {
+      "pairwise_precision_mean": 0.1313,
+      "pairwise_recall_mean": 0.3399,
+      "pairwise_f1_mean": 0.1892,
+      "pairwise_f1_std": 0.0084,
+      "pair_pr_auc_mean": 0.2518,
+      "dup_recall_mean": 0.3952,
+      "leakage_mean": 0.1337,
+      "fmr_mean": 0.2386,
+      "latency_ms_mean": 2.4007,
+      "missed_mean": 91.3,
+      "false_merges_mean": 163.0
+    }
+  }
+}

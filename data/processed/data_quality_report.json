@@ -1,0 +1,37 @@
+{
+  "total_records": 3417,
+  "split_counts": {
+    "train": 2051,
+    "val": 683,
+    "test": 683
+  },
+  "source_distribution": {
+    "VCDB": 663,
+    "NVD_KEV": 783,
+    "CISA_KEV": 1479,
+    "NVD_GENERAL": 492
+  },
+  "taxonomy_distribution": {
+    "CRITICAL_INCIDENT": 626,
+    "PREDISPOSING_CONDITION": 30,
+    "NONCRITICAL_NEAR_MISS": 7,
+    "LATENT_VULNERABILITY": 2754
+  },
+  "severity_distribution": {
+    "CRITICAL": 1047,
+    "HIGH": 2014,
+    "MEDIUM": 321,
+    "LOW": 35
+  },
+  "multi_record_clusters": 757,
+  "cross_source_duplicate_records": 757,
+  "description_length_chars": {
+    "min": 25,
+    "median": 262.0,
+    "mean": 352.41,
+    "max": 7629
+  },
+  "missing_cve_rate": 0.194,
+  "missing_cwe_rate": 0.2842,
+  "leakage_verified_zero_cluster_overlap": true
+}

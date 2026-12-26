@@ -1,0 +1,273 @@
+{
+  "project": "DT126",
+  "reference_paper_doi": "10.1093/cybsec/tyaf019",
+  "calibrated_variant_threshold_on_val": 0.56,
+  "usability": {
+    "total_records_evaluated": 3417,
+    "baseline_mandatory_field_count": 10,
+    "baseline_completion_rate": 0.0,
+    "baseline_complete_count": 0,
+    "variant_avg_mandatory_field_count": 2.99,
+    "variant_completion_rate": 0.9172,
+    "variant_complete_count": 3134,
+    "completion_gain": 0.9172
+  },
+  "privacy": {
+    "tested_records": 200,
+    "injected_count": 400,
+    "redacted_count": 423,
+    "residual_leakage_rate": 0.0,
+    "avg_redaction_latency_ms": 0.1681
+  },
+  "deduplication": {
+    "Ablation_TFIDF_Only": {
+      "pairwise_f1_mean": 0.2947,
+      "pairwise_f1_std": 0.0022,
+      "pairwise_f1_ci95": [
+        0.2929,
+        0.2972
+      ],
+      "pair_pr_auc_mean": 0.2842,
+      "duplicate_detection_recall_mean": 0.3532,
+      "duplicate_leakage_rate_mean": 0.143,
+      "false_merge_rate_mean": 0.1733,
+      "latency_per_report_ms_mean": 2.371
+    },
+    "Baseline_Exact_Hash": {
+      "pairwise_f1_mean": 0.0,
+      "pairwise_f1_std": 0.0,
+      "pairwise_f1_ci95": [
+        0.0,
+        0.0
+      ],
+      "pair_pr_auc_mean": 0.2211,
+      "duplicate_detection_recall_mean": 0.0,
+      "duplicate_leakage_rate_mean": 0.2211,
+      "false_merge_rate_mean": 0.0,
+      "latency_per_report_ms_mean": 0.1458
+    },
+    "Baseline_Jaccard": {
+      "pairwise_f1_mean": 0.2332,
+      "pairwise_f1_std": 0.0038,
+      "pairwise_f1_ci95": [
+        0.23,
+        0.2374
+      ],
+      "pair_pr_auc_mean": 0.2998,
+      "duplicate_detection_recall_mean": 0.3024,
+      "duplicate_leakage_rate_mean": 0.1542,
+      "false_merge_rate_mean": 0.143,
+      "latency_per_report_ms_mean": 1.9442
+    },
+    "Variant_Hybrid_TFIDF_Meta": {
+      "pairwise_f1_mean": 0.1892,
+      "pairwise_f1_std": 0.0084,
+      "pairwise_f1_ci95": [
+        0.1818,
+        0.1984
+      ],
+      "pair_pr_auc_mean": 0.2518,
+      "duplicate_detection_recall_mean": 0.3952,
+      "duplicate_leakage_rate_mean": 0.1337,
+      "false_merge_rate_mean": 0.2386,
+      "latency_per_report_ms_mean": 2.4007
+    }
+  },
+  "triage": {
+    "Baseline_Keyword": {
+      "macro_f1_mean": 0.4225,
+      "macro_f1_std": 0.0295,
+      "macro_f1_ci95": [
+        0.4082,
+        0.4366
+      ],
+      "weighted_f1_mean": 0.8893,
+      "macro_pr_auc_mean": 0.0,
+      "accuracy_mean": 0.8663,
+      "avg_triage_latency_ms_mean": 0.0036
+    },
+    "Variant_LogReg": {
+      "macro_f1_mean": 0.5458,
+      "macro_f1_std": 0.0645,
+      "macro_f1_ci95": [
+        0.5175,
+        0.582
+      ],
+      "weighted_f1_mean": 0.9823,
+      "macro_pr_auc_mean": 0.6123,
+      "accuracy_mean": 0.9851,
+      "avg_triage_latency_ms_mean": 0.5637
+    },
+    "Variant_SGD_SVM": {
+      "macro_f1_mean": 0.5462,
+      "macro_f1_std": 0.0774,
+      "macro_f1_ci95": [
+        0.5103,
+        0.5868
+      ],
+      "weighted_f1_mean": 0.9826,
+      "macro_pr_auc_mean": 0.6125,
+      "accuracy_mean": 0.9861,
+      "avg_triage_latency_ms_mean": 0.5479
+    }
+  },
+  "error_analysis": {
+    "sample_false_merges": [
+      {
+        "report_id": "KEV-CVE-2016-1010",
+        "true_cluster": "CVE::CVE-2016-1010",
+        "merged_into": "KEV-CVE-2015-3043",
+        "merged_cluster": "CVE::CVE-2015-3043",
+        "similarity": 0.5961,
+        "snippet": "Adobe Flash Player and AIR Integer Overflow Vulnerability. Integer overflow vulnerability in Adobe Flash Player and AIR allows attackers to "
+      },
+      {
+        "report_id": "NVD_GENERAL-CVE-2023-35957",
+        "true_cluster": "CVE::CVE-2023-35957",
+        "merged_into": "NVD_GENERAL-CVE-2023-36861",
+        "merged_cluster": "CVE::CVE-2023-36861",
+        "similarity": 0.5797,
+        "snippet": "Multiple heap-based buffer overflow vulnerabilities exist in the fstReaderIterBlocks2 VCDATA parsing functionality of GTKWave 3.3.115. A spe"
+      },
+      {
+        "report_id": "NVD_GENERAL-CVE-2023-38583",
+        "true_cluster": "CVE::CVE-2023-38583",
+        "merged_into": "NVD_GENERAL-CVE-2023-36861",
+        "merged_cluster": "CVE::CVE-2023-36861",
+        "similarity": 0.6321,
+        "snippet": "A stack-based buffer overflow vulnerability exists in the LXT2 lxt2_rd_expand_integer_to_bits function of GTKWave 3.3.115. A specially craft"
+      },
+      {
+        "report_id": "KEV-CVE-2017-0213",
+        "true_cluster": "CVE::CVE-2017-0213",
+        "merged_into": "KEV-CVE-2021-31956",
+        "merged_cluster": "CVE::CVE-2021-31956",
+        "similarity": 0.7278,
+        "snippet": "Microsoft Windows Privilege Escalation Vulnerability. Microsoft Windows COM Aggregate Marshaler allows for privilege escalation when an atta"
+      },
+      {
+        "report_id": "KEV-CVE-2020-0878",
+        "true_cluster": "CVE::CVE-2020-0878",
+        "merged_into": "KEV-CVE-2013-3163",
+        "merged_cluster": "CVE::CVE-2013-3163",
+        "similarity": 0.7757,
+        "snippet": "Microsoft Edge and Internet Explorer Memory Corruption Vulnerability. Microsoft Edge and Internet Explorer contain a memory corruption vulne"
+      },
+      {
+        "report_id": "KEV-CVE-2004-0210",
+        "true_cluster": "CVE::CVE-2004-0210",
+        "merged_into": "KEV-CVE-2021-31956",
+        "merged_cluster": "CVE::CVE-2021-31956",
+        "similarity": 0.5794,
+        "snippet": "Microsoft Windows Privilege Escalation Vulnerability. A privilege elevation vulnerability exists in the POSIX subsystem. This vulnerability "
+      },
+      {
+        "report_id": "NVD_GENERAL-CVE-2023-50867",
+        "true_cluster": "CVE::CVE-2023-50867",
+        "merged_into": "NVD_GENERAL-CVE-2023-49666",
+        "merged_cluster": "CVE::CVE-2023-49666",
+        "similarity": 0.8715,
+        "snippet": "Travel Website v1.0 is vulnerable to multiple Unauthenticated SQL Injection vulnerabilities. The 'username' parameter of the signupAction.ph"
+      },
+      {
+        "report_id": "KEV-CVE-2026-93952",
+        "true_cluster": "CVE::CVE-2026-93952",
+        "merged_into": "KEV-CVE-2026-114625",
+        "merged_cluster": "CVE::CVE-2026-114625",
+        "similarity": 0.7442,
+        "snippet": "Arista VeloCloud Orchestrator Improper Input Validation Vulnerability. Arista VeloCloud Orchestrator (VCO) on-prem contains an improper inpu"
+      },
+      {
+        "report_id": "KEV-CVE-2026-56291",
+        "true_cluster": "CVE::CVE-2026-56291",
+        "merged_into": "KEV-CVE-2026-48939",
+        "merged_cluster": "CVE::CVE-2026-48939",
+        "similarity": 0.934,
+        "snippet": "Balbooa Forms Unrestricted Upload of File with Dangerous Type Vulnerability. Balbooa Forms contains an unrestricted upload of file with dang"
+      },
+      {
+        "report_id": "NVD_GENERAL-CVE-2023-38618",
+        "true_cluster": "CVE::CVE-2023-38618",
+        "merged_into": "NVD_GENERAL-CVE-2023-36861",
+        "merged_cluster": "CVE::CVE-2023-36861",
+        "similarity": 0.6157,
+        "snippet": "Multiple integer overflow vulnerabilities exist in the VZT facgeometry parsing functionality of GTKWave 3.3.115. A specially crafted .vzt fi"
+      }
+    ],
+    "sample_false_splits": [
+      {
+        "report_id": "NVD_KEV-CVE-2012-2034",
+        "true_cluster": "CVE::CVE-2012-2034",
+        "best_similarity": 0.0,
+        "snippet": "Adobe Flash Player before 10.3.183.20 and 11.x before 11.3.300.257 on Windows and Mac OS X; before 10.3.183.20 and 11.x before 11.2.202.236 "
+      },
+      {
+        "report_id": "NVD_KEV-CVE-2018-8581",
+        "true_cluster": "CVE::CVE-2018-8581",
+        "best_similarity": 0.0,
+        "snippet": "An elevation of privilege vulnerability exists in Microsoft Exchange Server, aka \"Microsoft Exchange Server Elevation of Privilege Vulnerabi"
+      },
+      {
+        "report_id": "NVD_KEV-CVE-2019-9082",
+        "true_cluster": "CVE::CVE-2019-9082",
+        "best_similarity": 0.0452,
+        "snippet": "ThinkPHP before 3.2.4, as used in Open Source BMS v1.1.1 and other products, allows Remote Command Execution via public//?s=index/\\think\\app"
+      },
+      {
+        "report_id": "NVD_KEV-CVE-2016-3088",
+        "true_cluster": "CVE::CVE-2016-3088",
+        "best_similarity": 0.0165,
+        "snippet": "The Fileserver web application in Apache ActiveMQ 5.x before 5.14.0 allows remote attackers to upload and execute arbitrary files via an HTT"
+      },
+      {
+        "report_id": "NVD_KEV-CVE-2020-14864",
+        "true_cluster": "CVE::CVE-2020-14864",
+        "best_similarity": 0.0122,
+        "snippet": "Vulnerability in the Oracle Business Intelligence Enterprise Edition product of Oracle Fusion Middleware (component: Installation). Supporte"
+      },
+      {
+        "report_id": "NVD_KEV-CVE-2019-0703",
+        "true_cluster": "CVE::CVE-2019-0703",
+        "best_similarity": 0.0973,
+        "snippet": "An information disclosure vulnerability exists in the way that the Windows SMB Server handles certain requests, aka 'Windows SMB Information"
+      },
+      {
+        "report_id": "NVD_KEV-CVE-2017-6334",
+        "true_cluster": "CVE::CVE-2017-6334",
+        "best_similarity": 0.0955,
+        "snippet": "dnslookup.cgi on NETGEAR DGN2200 devices with firmware through 10.0.0.50 allows remote authenticated users to execute arbitrary OS commands "
+      },
+      {
+        "report_id": "NVD_KEV-CVE-2013-0640",
+        "true_cluster": "CVE::CVE-2013-0640",
+        "best_similarity": 0.3328,
+        "snippet": "Adobe Reader and Acrobat 9.x before 9.5.4, 10.x before 10.1.6, and 11.x before 11.0.02 allow remote attackers to execute arbitrary code or c"
+      },
+      {
+        "report_id": "NVD_KEV-CVE-2018-13379",
+        "true_cluster": "CVE::CVE-2018-13379",
+        "best_similarity": 0.0407,
+        "snippet": "An Improper Limitation of a Pathname to a Restricted Directory (\"Path Traversal\") in Fortinet FortiOS 6.0.0 to 6.0.4, 5.6.3 to 5.6.7 and 5.4"
+      },
+      {
+        "report_id": "NVD_KEV-CVE-2009-0238",
+        "true_cluster": "CVE::CVE-2009-0238",
+        "best_similarity": 0.0,
+        "snippet": "Microsoft Office Excel 2000 SP3, 2002 SP3, 2003 SP3, and 2007 SP1; Excel Viewer 2003 Gold and SP3; Excel Viewer; Compatibility Pack for Word"
+      }
+    ]
+  },
+  "environment_and_resources": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python_version": "3.13.2",
+    "cpu_count_logical": 16,
+    "process_rss_mb": 199.74,
+    "python_peak_traced_mb": 33.32,
+    "seeds": [
+      42,
+      123,
+      999
+    ],
+    "cv_folds": 5
+  }
+}

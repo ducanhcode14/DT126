@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DT126 — Nguyên mẫu Hệ thống Báo cáo Sự cố An ninh mạng theo Khoa học An toàn</title>
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0; background: #f4f6f9; color: #1f2937; }
+    header { background: #0f172a; color: #fff; padding: 18px 28px; }
+    header h1 { margin: 0 0 6px 0; font-size: 20px; }
+    header p { margin: 0; font-size: 13px; color: #cbd5e1; }
+    .container { max-width: 1180px; margin: 24px auto; padding: 0 18px; display: grid; gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    .card { background: #fff; border-radius: 10px; padding: 18px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+    .kpi { font-size: 26px; font-weight: 700; color: #0f172a; }
+    .kpi-label { font-size: 12px; color: #64748b; text-transform: uppercase; }
+    label { display: block; font-weight: 600; font-size: 13px; margin: 10px 0 4px; }
+    input, select, textarea { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 14px; font-family: inherit; }
+    button { margin-top: 12px; background: #2563eb; color: #fff; border: none; padding: 10px 16px; border-radius: 6px; font-weight: 600; cursor: pointer; }
+    button:hover { background: #1d4ed8; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { border-bottom: 1px solid #e2e8f0; padding: 8px 10px; text-align: left; }
+    th { background: #f8fafc; font-weight: 600; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; background: #e0f2fe; color: #0369a1; }
+    .badge.dup { background: #fef3c7; color: #b45309; }
+    .result-box { margin-top: 14px; padding: 12px; background: #f8fafc; border-left: 4px solid #2563eb; border-radius: 6px; font-size: 13px; line-height: 1.55; display: none; }
+    .notice { font-size: 12px; color: #475569; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>DT126: Hệ thống Báo cáo Sự cố An ninh mạng dựa trên Khoa học An toàn (SQLite + Dữ liệu thật)</h1>
+    <p>Hiện thực hóa Ebert et al. (2025) — DOI: 10.1093/cybsec/tyaf019 | Dữ liệu thật công khai: VCDB, CISA KEV &amp; NIST NVD</p>
+  </header>
+
+  {% set tax_vi = {
+    'CRITICAL_INCIDENT': 'Sự cố nghiêm trọng',
+    'NONCRITICAL_NEAR_MISS': 'Sự kiện suýt xảy ra (Near Miss)',
+    'LATENT_VULNERABILITY': 'Lỗ hổng tiềm ẩn',
+    'PREDISPOSING_CONDITION': 'Điều kiện tiền đề'
+  } %}
+
+  <div class="container">
+    <div class="grid-4">
+      <div class="card"><div class="kpi-label">Tổng báo cáo trong SQLite</div><div class="kpi">{{ summary.total_reports }}</div></div>
+      <div class="card"><div class="kpi-label">Tỷ lệ hoàn tất biểu mẫu</div><div class="kpi">{{ (summary.completion_rate * 100)|round(1) }}%</div></div>
+      <div class="card"><div class="kpi-label">Tỷ lệ trùng lặp phát hiện</div><div class="kpi">{{ (summary.duplicate_rate * 100)|round(1) }}%</div></div>
+      <div class="card"><div class="kpi-label">Độ trễ Triage trung bình</div><div class="kpi">{{ summary.avg_triage_latency_ms }} ms</div></div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+      <div class="card">
+        <h3>1. Biểu mẫu Báo cáo Sự cố / Near Miss</h3>
+        <form id="reportForm">
+          <label>Chế độ biểu mẫu (Baseline vs Đề xuất)</label>
+          <select id="mode" name="mode" onchange="toggleMode()">
+            <option value="variant">Biến thể đề xuất: Biểu mẫu Swiss-Cheese tối giản (Tối giản dữ liệu + Ẩn hóa PII)</option>
+            <option value="baseline">Baseline: Biểu mẫu truyền thống cứng nhắc (Bắt buộc IP, Tài sản, Danh tính)</option>
+          </select>
+
+          <label>Phân loại theo Swiss-Cheese Taxonomy (Bảng 1 — Ebert et al., 2025)</label>
+          <select id="taxonomy_category" name="taxonomy_category">
+            {% for key, val in taxonomy.items() %}
+              <option value="{{ key }}">{{ val.label }}</option>
+            {% endfor %}
+          </select>
+
+          <label>Mức độ nghiêm trọng</label>
+          <select id="severity" name="severity">
+            <option value="LOW">Thấp (LOW)</option>
+            <option value="MEDIUM" selected>Trung bình (MEDIUM)</option>
+            <option value="HIGH">Cao (HIGH)</option>
+            <option value="CRITICAL">Nghiêm trọng (CRITICAL)</option>
+          </select>
+
+          <label>Tiêu đề ngắn gọn *</label>
+          <input type="text" name="title" required placeholder="VD: Cảnh báo yêu cầu cấp quyền OAuth đáng ngờ đã bị bộ lọc trình duyệt chặn" />
+
+          <label>Mô tả chi tiết * (Tự động ẩn hóa Email, IPv4, SĐT, API Key, Mật khẩu ở chế độ Đề xuất)</label>
+          <textarea name="description" rows="4" required placeholder="Mô tả ngắn gọn chuyện gì đã xảy ra, lớp bảo vệ nào đã hoạt động hoặc bị vượt qua..."></textarea>
+
+          <label>Nhà cung cấp / Sản phẩm hoặc Tài sản ảnh hưởng (Tùy chọn ở chế độ Đề xuất)</label>
+          <input type="text" name="vendor_product" placeholder="VD: Microsoft Exchange / Hệ thống VPN nội bộ" />
+
+          <div id="baselineFields" style="display:none;">
+            <label>Ngày xảy ra sự cố (Bắt buộc ở Baseline)</label>
+            <input type="text" name="incident_date" placeholder="YYYY-MM-DD" />
+            <label>Mã tài sản bị ảnh hưởng (Bắt buộc ở Baseline)</label>
+            <input type="text" name="affected_asset" placeholder="SRV-DB-01" />
+            <label>Địa chỉ IP nguồn (Bắt buộc ở Baseline)</label>
+            <input type="text" name="source_ip" placeholder="10.0.0.15" />
+            <label>Họ tên người báo cáo (Bắt buộc ở Baseline)</label>
+            <input type="text" name="reporter_name" placeholder="Nguyễn Văn A" />
+          </div>
+
+          <button type="submit">Gửi báo cáo vào hệ thống SQLite</button>
+        </form>
+        <div id="submitResult" class="result-box"></div>
+      </div>
+
+      <div class="card">
+        <h3>2. Tra cứu Phản hồi Kín Ẩn danh (Closed-Loop Feedback)</h3>
+        <p style="font-size:13px; color:#475569;">Nhập mã theo dõi một chiều của bạn (hệ thống không lưu IP hay danh tính cá nhân) để xem trạng thái phân loại Triage &amp; bài học khắc phục theo Swiss Cheese.</p>
+        <form id="lookupForm">
+          <label>Mã theo dõi ẩn danh (Tracking Token)</label>
+          <input type="text" id="tokenInput" placeholder="DT126-XXXXXXXXXXXXXXXX" required />
+          <button type="submit">Kiểm tra trạng thái &amp; Phản hồi khắc phục</button>
+        </form>
+        <div id="lookupResult" class="result-box"></div>
+
+        {% if exp_summary %}
+        <hr style="margin:18px 0; border:none; border-top:1px solid #e2e8f0;" />
+        <h4>Tóm tắt Kết quả Thực nghiệm Có kiểm soát (3 Seeds)</h4>
+        <p style="font-size:13px; line-height:1.6;">
+          Tỷ lệ hoàn tất biểu mẫu thực chứng: Baseline <b>{{ (exp_summary.usability.baseline_completion_rate * 100)|round(1) }}%</b> so với Biến thể đề xuất <b>{{ (exp_summary.usability.variant_completion_rate * 100)|round(1) }}%</b><br/>
+          Tối giản &amp; Ẩn hóa PII: <b>{{ exp_summary.privacy.redacted_count }}</b> / {{ exp_summary.privacy.injected_count }} mẫu kiểm thử (Tỷ lệ rò rỉ dư: <b>{{ (exp_summary.privacy.residual_leakage_rate * 100)|round(2) }}%</b>)
+        </p>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>3. Danh sách Báo cáo gần đây trong SQLite, Khử trùng lặp &amp; Quyết định Triage</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Mã báo cáo</th>
+            <th>Nguồn dữ liệu</th>
+            <th>Phân loại Taxonomy (Nhãn gốc / Dự đoán)</th>
+            <th>Ưu tiên</th>
+            <th>Trạng thái trùng lặp</th>
+            <th>Số PII đã ẩn</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in recent %}
+          <tr>
+            <td>{{ r.report_id }}</td>
+            <td>{% if r.source_dataset == 'INTERACTIVE_WEB_FORM' %}Biểu mẫu Web{% else %}{{ r.source_dataset }}{% endif %}</td>
+            <td>
+              <span class="badge">{{ tax_vi.get(r.taxonomy_category, r.taxonomy_category) }}</span>
+              / {{ tax_vi.get(r.predicted_category, r.predicted_category) }}
+            </td>
+            <td><b>{{ r.priority }}</b></td>
+            <td>{% if r.is_duplicate %}<span class="badge dup">Trùng lặp ({{ r.similarity_score }})</span>{% else %}Bản gốc (Canonical){% endif %}</td>
+            <td>{{ r.pii_redacted_count }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <p class="notice">Thông báo ghi nhận nguồn: <i>This product uses the NVD API but is not endorsed or certified by the NVD.</i> Hệ thống sử dụng dữ liệu công khai từ NIST NVD, CISA KEV (Public Domain) và VCDB (github.com/vz-risk/VCDB).</p>
+    </div>
+  </div>
+
+  <script>
+    const TAX_VI = {
+      CRITICAL_INCIDENT: "Sự cố nghiêm trọng",
+      NONCRITICAL_NEAR_MISS: "Sự kiện suýt xảy ra (Near Miss)",
+      LATENT_VULNERABILITY: "Lỗ hổng tiềm ẩn",
+      PREDISPOSING_CONDITION: "Điều kiện tiền đề"
+    };
+
+    function toggleMode() {
+      const m = document.getElementById("mode").value;
+      document.getElementById("baselineFields").style.display = (m === "baseline") ? "block" : "none";
+    }
+
+    document.getElementById("reportForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const body = Object.fromEntries(fd.entries());
+      const res = await fetch("/api/submit", { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body) });
+      const data = await res.json();
+      const box = document.getElementById("submitResult");
+      box.style.display = "block";
+      const predVi = TAX_VI[data.triage.predicted_category] || data.triage.predicted_category;
+      const completeText = data.is_complete ? "Đạt chuẩn (Đầy đủ)" : "Chưa đầy đủ (Thiếu trường bắt buộc)";
+      const dupText = data.dedup.is_duplicate
+        ? `Phát hiện trùng lặp (độ tương đồng: ${data.dedup.similarity_score}, gộp vào ${data.dedup.canonical_report_id})`
+        : "Báo cáo mới (Bản gốc)";
+      box.innerHTML =
+        `<b>Mã báo cáo:</b> ${data.report_id}<br/>` +
+        `<b>Mã theo dõi ẩn danh (Hãy lưu lại!):</b> <code>${data.tracking_token}</code><br/>` +
+        `<b>Hợp lệ biểu mẫu:</b> ${completeText} | <b>Số PII đã ẩn hóa:</b> ${data.pii_redacted_count}<br/>` +
+        `<b>Khử trùng lặp:</b> ${dupText}<br/>` +
+        `<b>Phân loại Auto-Triage:</b> ${predVi} (${data.triage.priority}) → ${data.triage.assigned_channel}<br/>` +
+        `<b>Phản hồi bài học:</b> ${data.feedback.learning_summary}`;
+      document.getElementById("tokenInput").value = data.tracking_token;
+    });
+
+    document.getElementById("lookupForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const tok = document.getElementById("tokenInput").value.trim();
+      const res = await fetch(`/api/feedback/${encodeURIComponent(tok)}`);
+      const data = await res.json();
+      const box = document.getElementById("lookupResult");
+      box.style.display = "block";
+      if (!res.ok) {
+        box.innerHTML = `<b>Lỗi:</b> ${data.error}`;
+      } else {
+        const predVi = TAX_VI[data.predicted_category] || data.predicted_category;
+        box.innerHTML =
+          `<b>Trạng thái xử lý:</b> ${data.status}<br/>` +
+          `<b>Phân loại / Mức ưu tiên:</b> ${predVi} (${data.priority}) — ${data.assigned_channel}<br/>` +
+          `<b>Tóm tắt bài học Swiss Cheese:</b> ${data.learning_summary}<br/>` +
+          `<b>Khuyến nghị hành động:</b> ${data.recommended_action}`;
+      }
+    });
+  </script>
+</body>
+</html>

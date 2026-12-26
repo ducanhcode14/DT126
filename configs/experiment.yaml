@@ -1,0 +1,38 @@
+project:
+  code: "DT126"
+  title: "Safety-Science Cybersecurity Incident Reporting System Prototype"
+  reference_paper_doi: "10.1093/cybsec/tyaf019"
+
+seeds: [42, 123, 999]
+default_seed: 42
+cv_folds: 5
+
+data:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  manifest_path: "data/manifest.json"
+  sqlite_db_path: "data/irs_dt126.db"
+  nvd_pub_start: "2024-01-01T00:00:00.000Z"
+  nvd_pub_end: "2024-03-01T00:00:00.000Z"
+  nvd_general_limit: 500
+  nvd_kev_limit: 800
+  vcdb_limit: 800
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+
+deduplication:
+  baseline_jaccard_threshold: 0.45
+  variant_cosine_threshold: 0.48
+  variant_hybrid_threshold: 0.50
+  metadata_boost_cve: 0.45
+  metadata_boost_cwe_vendor: 0.20
+  metadata_boost_taxonomy: 0.08
+
+triage:
+  max_features: 5000
+  ngram_range: [1, 2]
+  min_df: 2
+
+privacy:
+  token_salt: "DT126_IRS_SAFETY_SCIENCE_2026_SALT"

@@ -1,0 +1,55 @@
+{
+  "project": "DT126",
+  "reference_paper_doi": "10.1093/cybsec/tyaf019",
+  "downloaded_at_utc": "2026-12-07T15:35:06.262852+00:00",
+  "data_policy": "100% authentic public datasets; zero fabricated/synthetic text.",
+  "sources": {
+    "cisa_kev": {
+      "name": "CISA Known Exploited Vulnerabilities (KEV) Catalog",
+      "source_url": "https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.json",
+      "homepage": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "license": "Public Domain (17 U.S.C. § 105)",
+      "catalog_version": "2026.12.04",
+      "date_released": "2026-12-04T18:49:17.5459Z",
+      "record_count": 1814,
+      "local_path": "data/raw/cisa_kev.json",
+      "sha256": "ae395f250f83324e35fc64c4622d654a16646d6e0de9db652c7c74efc796d7e6",
+      "canonical_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    "nvd_kev_cves": {
+      "name": "NIST NVD API 2.0 (KEV-linked CVEs)",
+      "source_url": "https://services.nvd.nist.gov/rest/json/cves/2.0?hasKev=&resultsPerPage=800&startIndex=0",
+      "terms_of_use": "https://nvd.nist.gov/developers/terms-of-use",
+      "attribution_notice": "This product uses the NVD API but is not endorsed or certified by the NVD.",
+      "license": "Public Domain (15 U.S.C. § 105); NVD Terms of Use",
+      "timestamp": "2026-12-07T15:35:09.903",
+      "total_results_available": 1814,
+      "record_count": 800,
+      "local_path": "data/raw/nvd_kev_cves.json",
+      "sha256": "824431571bc08206d83c6947cd7e2c9e97184e23e69d1666b68f54849ac8a697"
+    },
+    "nvd_general_cves": {
+      "name": "NIST NVD API 2.0 (2024-01 to 2024-03 Published CVEs)",
+      "source_url": "https://services.nvd.nist.gov/rest/json/cves/2.0?pubStartDate=2024-01-01T00%3A00%3A00.000Z&pubEndDate=2024-03-01T00%3A00%3A00.000Z&noRejected=&resultsPerPage=500&startIndex=0",
+      "terms_of_use": "https://nvd.nist.gov/developers/terms-of-use",
+      "attribution_notice": "This product uses the NVD API but is not endorsed or certified by the NVD.",
+      "license": "Public Domain (15 U.S.C. § 105); NVD Terms of Use",
+      "timestamp": "2026-12-07T15:35:20.047",
+      "total_results_available": 5372,
+      "record_count": 500,
+      "local_path": "data/raw/nvd_general_cves.json",
+      "sha256": "5126c92edf28fbd4d9049bee043dff726d55c234fe5698fa42583232d289b690"
+    },
+    "vcdb_validated": {
+      "name": "VERIS Community Database (VCDB)",
+      "source_url": "https://github.com/vz-risk/VCDB",
+      "subset_path_in_repo": "data/json/validated (sorted deterministically)",
+      "commit_sha": "8cdbcef13f833153af0c5c204695445d2d0a46ba",
+      "license": "Creative Commons Attribution-ShareAlike 4.0 International Public License",
+      "license_file": "data/raw/vcdb_LICENSE.txt",
+      "record_count": 800,
+      "local_path": "data/raw/vcdb_validated.json",
+      "sha256": "c66874340897a9db8471efbc81b9169c482a61581b1d93b890616ad6aaa8f048"
+    }
+  }
+}
